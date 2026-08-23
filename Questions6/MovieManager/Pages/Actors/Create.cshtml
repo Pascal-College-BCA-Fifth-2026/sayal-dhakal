@@ -1,0 +1,42 @@
+@page
+@model MovieManager.Pages.Actors.CreateModel
+
+<h2>Add Actor</h2>
+
+<form method="post">
+
+    <label>Name</label><br />
+    <input asp-for="Actor.Name" /><br /><br />
+
+    <label>Date of Birth</label><br />
+    <input asp-for="Actor.DateOfBirth" type="date" /><br /><br />
+
+    <label>Birth City</label><br />
+    <input asp-for="Actor.BirthCity" /><br /><br />
+
+    <label>Birth Country</label><br />
+    <input asp-for="Actor.BirthCountry" /><br /><br />
+
+    <label>Height (Inches)</label><br />
+    <input asp-for="Actor.Height" /><br /><br />
+
+    <label>Biography</label><br />
+    <textarea asp-for="Actor.Biography"></textarea><br /><br />
+
+    <label asp-for="Actor.Gender"></label><br />
+
+    <select asp-for="Actor.Gender">
+        <option value="">-- Select Gender --</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <br /><br />
+
+    <label>Net Worth in USD Millions</label><br />
+    <input asp-for="Actor.NetWorth" /><br /><br />
+
+    <button type="submit">Save Actor</button>
+
+</form>

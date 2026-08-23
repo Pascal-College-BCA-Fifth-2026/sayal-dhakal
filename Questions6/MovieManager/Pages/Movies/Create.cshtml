@@ -1,0 +1,36 @@
+@page
+@model MovieManager.Pages.Movies.CreateModel
+
+<h2>Add Movie</h2>
+
+<form method="post">
+
+    <label>Title</label><br />
+    <input asp-for="Movie.Title" /><br /><br />
+
+    <label>Rating</label><br />
+    <input asp-for="Movie.Rating" /><br /><br />
+
+    <label>Budget</label><br />
+    <input asp-for="Movie.Budget" /><br /><br />
+
+    <label>Gross</label><br />
+    <input asp-for="Movie.Gross" /><br /><br />
+
+    <label>Release Date</label><br />
+    <input asp-for="Movie.ReleaseDate" type="date" /><br /><br />
+
+    <label>Genre</label><br />
+    <input asp-for="Movie.Genre" /><br /><br />
+
+    <label>Runtime</label><br />
+    <input asp-for="Movie.Runtime" /><br /><br />
+
+    <label>Summary</label><br />
+    <textarea asp-for="Movie.Summary"></textarea><br /><br />
+
+    <button type="submit">
+        Save Movie
+    </button>
+
+</form>

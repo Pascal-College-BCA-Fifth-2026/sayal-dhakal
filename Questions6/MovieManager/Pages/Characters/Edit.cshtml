@@ -1,0 +1,46 @@
+@page
+@model MovieManager.Pages.Characters.EditModel
+
+<h2>Edit Character</h2>
+
+<form method="post">
+
+    <input type="hidden" asp-for="Character.MovieId" />
+    <input type="hidden" asp-for="Character.ActorId" />
+
+    <div class="mb-3">
+        <label>Movie</label>
+        <select asp-for="Character.MovieId"
+                asp-items="Model.MovieList"
+                class="form-control">
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Actor</label>
+        <select asp-for="Character.ActorId"
+                asp-items="Model.ActorList"
+                class="form-control">
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Character Name</label>
+        <input asp-for="Character.CharacterName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Pay</label>
+        <input asp-for="Character.Pay" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Screen Time</label>
+        <input asp-for="Character.ScreenTime" class="form-control" />
+    </div>
+
+    <button class="btn btn-success">
+        Update Character
+    </button>
+
+</form>

@@ -1,0 +1,38 @@
+@page
+@model MovieManager.Pages.Movies.IndexModel
+
+<h2>Movies</h2>
+
+<p>
+    <a asp-page="Create">Add New Movie</a>
+</p>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Rating</th>
+            <th>Budget</th>
+            <th>Gross</th>
+            <th>Genre</th>
+            <th>Runtime</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+@foreach(var movie in Model.Movies)
+{
+        <tr>
+            <td>@movie.Title</td>
+            <td>@movie.Rating</td>
+            <td>@movie.Budget</td>
+            <td>@movie.Gross</td>
+            <td>@movie.Genre</td>
+            <td>@movie.Runtime</td>
+        </tr>
+}
+
+    </tbody>
+
+</table>

@@ -1,0 +1,41 @@
+@page
+@model MovieManager.Pages.Characters.IndexModel
+
+<h2>Character List</h2>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Add New Character</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Movie</th>
+            <th>Actor</th>
+            <th>Character Name</th>
+            <th>Pay</th>
+            <th>Screen Time</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+@foreach (var item in Model.Characters)
+{
+        <tr>
+            <td>@item.Movie?.Title</td>
+            <td>@item.Actor?.Name</td>
+            <td>@item.CharacterName</td>
+            <td>@item.Pay</td>
+            <td>@item.ScreenTime</td>
+            <td>
+                <a asp-page="Edit"
+                   asp-route-movieId="@item.MovieId"
+                   asp-route-actorId="@item.ActorId">
+                    Edit
+                </a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

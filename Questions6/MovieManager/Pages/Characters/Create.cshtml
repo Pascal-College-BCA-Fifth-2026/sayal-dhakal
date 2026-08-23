@@ -1,0 +1,43 @@
+@page
+@model MovieManager.Pages.Characters.CreateModel
+
+<h2>Add Character</h2>
+
+<form method="post">
+
+    <div class="mb-3">
+        <label>Movie</label>
+        <select asp-for="Character.MovieId"
+                asp-items="Model.MovieList"
+                class="form-control">
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Actor</label>
+        <select asp-for="Character.ActorId"
+                asp-items="Model.ActorList"
+                class="form-control">
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Character.CharacterName"></label>
+        <input asp-for="Character.CharacterName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Character.Pay"></label>
+        <input asp-for="Character.Pay" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Character.ScreenTime"></label>
+        <input asp-for="Character.ScreenTime" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">
+        Save Character
+    </button>
+
+</form>

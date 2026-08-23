@@ -1,0 +1,37 @@
+@page
+@model WordCounterApp.Pages.CounterModel
+
+<h2>Text Counter</h2>
+
+<form method="post">
+
+    <textarea asp-for="Story"
+              rows="15"
+              cols="90">
+    </textarea>
+
+    <br />
+    <br />
+
+    <button type="submit">
+        Count
+    </button>
+
+</form>
+
+@if(Model.IsSubmitted)
+{
+    <hr />
+
+    <h3>Result</h3>
+
+    <p>Number of characters: @Model.CharacterCount</p>
+
+    <p>Number of words: @Model.WordCount</p>
+
+    <p>Number of sentences: @Model.SentenceCount</p>
+
+    <p>Number of vowels: @Model.VowelCount</p>
+
+    <p>Number of special characters: @Model.SpecialCharacterCount</p>
+}

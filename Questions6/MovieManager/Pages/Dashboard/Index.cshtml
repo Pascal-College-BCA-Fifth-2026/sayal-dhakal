@@ -1,0 +1,64 @@
+@page
+@model MovieManager.Pages.Dashboard.IndexModel
+
+<h2>Dashboard</h2>
+
+<hr />
+
+<h3>Top 10 Flop Movies</h3>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Movie</th>
+            <th>Budget</th>
+            <th>Gross</th>
+            <th>Profit</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+@foreach(var movie in Model.FlopMovies)
+{
+        <tr>
+            <td>@movie.Title</td>
+            <td>@movie.Budget</td>
+            <td>@movie.Gross</td>
+            <td>@(movie.Gross - movie.Budget)</td>
+        </tr>
+}
+
+    </tbody>
+
+</table>
+
+<hr />
+
+<h3>Top 5 Highest Paid Actors</h3>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Actor</th>
+            <th>Role</th>
+            <th>Pay</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+@foreach(var item in Model.HighestPaidActors)
+{
+        <tr>
+            <td>@item.Actor?.Name</td>
+            <td>@item.CharacterName</td>
+            <td>@item.Pay</td>
+        </tr>
+}
+
+    </tbody>
+
+</table>
